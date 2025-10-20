@@ -1,39 +1,59 @@
-import { Sparkles, Zap, TrendingUp } from "lucide-react";
+import { Bot, Printer, BarChart3, FileText, Settings, TrendingUp } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const features = [
   {
-    icon: Sparkles,
-    title: "Organização Total dos Pedidos",
-    description: "Todos os pedidos do WhatsApp aparecem organizados na sua tela. Nunca mais perca um pedido.",
+    icon: Bot,
+    title: "IA Treinada em Segundos",
+    description: "Basta um clique em 'adicionar produto' e a IA já reconhece seu produto para atender seus clientes. Alem de poder Configurar nome, frete, tempo de entrega e muito mais.",
   },
   {
-    icon: Zap,
-    title: "Automação Inteligente",
-    description: "O sistema imprime na cozinha, gera relatórios inteligentes e você economiza horas de trabalho manual todo dia.",
+    icon: FileText,
+    title: "Extração de Cardápios",
+    description: "Você pode importar seus cardapios, nosso agente extrai todos os produtos presente nele. Alem disso, quando seu cliente pedir o cardapio ela vai enviar.",
+  },
+  {
+    icon: Printer,
+    title: "Impressão Automática Inteligente",
+    description: "Plugin para impressoras térmicas com impressão automática. Após a IA confirmar o pedido, ele já imprime o pedido.",
   },
   {
     icon: TrendingUp,
-    title: "Mais Lucro e Menos Estresse",
-    description: "Com JYZE.AI, todos os seus pedidos ficam organizados automaticamente. O sistema imprime da cozinha, gera relatórios e você economiza horas de trabalho.",
+    title: "40% Menos Custo Operacional",
+    description: "Reduza drasticamente os custos operacionais. A IA trabalha 24h por dia sem parar, podendo atender 1 pessoa ou 100 pessoas em paralelo. Sem folgas ou atestados.",
+  },
+  {
+    icon: BarChart3,
+    title: "Análise de Dados Inteligente",
+    description: "Presente em nossa plataforma temos um chat que reconhece seu negócio. Faça perguntas, ex: 'quanto vendi hoje?' ou 'qual produto mais vendeu nesse mês?' e tenha respostas na hora.",
+  },
+  {
+    icon: Settings,
+    title: "3 Tipos de Dashboard",
+    description: "Dashboards completos para acompanhar numeros de vendas, clientes e produtos. Gráficos visuais e relatórios para você tomar decisões mais assertivas.",
   },
 ];
 
 export default function FeaturesSection() {
+  const handleKnowMoreClick = () => {
+    window.location.href = '/conhecer-produto';
+  };
+
   return (
     <section className="py-20">
       <div className="max-w-7xl mx-auto px-4">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
-          <span className="text-primary">JYZE.AI:</span> A Ordem Chegou
+          <span className="text-primary">JYZE.AI:</span> A Solução Completa
         </h2>
         <p className="text-center text-muted-foreground mb-12 text-lg">
-          Transforme o caos em organização com inteligência artificial
+          Nosso sistema transforma a bagunça de pedidos em um processo organizado, automático e lucrativo
         </p>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {features.map((feature, index) => (
             <Card 
               key={index}
+              className="hover:shadow-lg transition-all duration-300 hover:scale-105"
               data-testid={`card-feature-${index}`}
             >
               <CardHeader>
@@ -47,6 +67,15 @@ export default function FeaturesSection() {
               </CardContent>
             </Card>
           ))}
+        </div>
+
+        <div className="text-center">
+          <button
+            onClick={handleKnowMoreClick}
+            className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-primary rounded-full hover:bg-primary/90 transition-all duration-300 hover:scale-105 hover:shadow-lg"
+          >
+            Ver Sistema Funcionando
+          </button>
         </div>
       </div>
     </section>

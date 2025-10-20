@@ -3,7 +3,9 @@ import { MessageCircle, CheckCircle } from "lucide-react";
 
 export default function FinalCTA() {
   const handleWhatsAppClick = () => {
-    console.log('WhatsApp contact clicked');
+    const message = encodeURIComponent('Olá! Quero falar com um especialista sobre o JYZE.AI');
+    const whatsappUrl = `https://wa.me/5533997001663?text=${message}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -25,15 +27,17 @@ export default function FinalCTA() {
           <span className="text-foreground font-semibold">Sem compromisso.</span>
         </p>
         
-        <Button 
-          size="lg" 
-          className="text-lg px-8 py-6 bg-chart-2 hover:bg-chart-2/90"
+        <button 
           onClick={handleWhatsAppClick}
+          className="group relative inline-flex items-center justify-center px-8 py-4 text-base md:text-lg font-semibold text-white bg-chart-2 rounded-full overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-chart-2/50 active:scale-95 animate-bounce-subtle"
           data-testid="button-whatsapp"
         >
-          <MessageCircle className="w-5 h-5 mr-2" />
-          FALAR COM ESPECIALISTA NO WHATSAPP
-        </Button>
+          <span className="relative z-10 flex items-center gap-2">
+            <MessageCircle className="w-5 h-5" />
+            Falar com Especialista no WhatsApp
+          </span>
+          <div className="absolute inset-0 bg-gradient-to-r from-chart-2 via-chart-2/80 to-chart-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        </button>
         
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8 text-sm text-muted-foreground">
           <div className="flex items-center gap-2">
